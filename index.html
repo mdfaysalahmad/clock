@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>clock</title>
+    <style>
+        body {
+            background: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .clock {
+            width: 300px;
+            height: 300px;
+            border: 10px solid #00ffcc;
+            border-radius: 50%;
+            position: relative;
+            background: #000;
+            box-shadow: 0 0 30px #00ffcc;
+        }
+
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom;
+            transform: rotate(90deg);
+        }
+
+        .hour {
+            width: 8px;
+            height: 70px;
+            background: #fff;
+        }
+
+        .minute {
+            width: 4px;
+            height: 100px;
+            background: #0ff;
+        }
+
+        .second {
+            width: 2px;
+            height: 120px;
+            background: red;
+        }
+
+        .center {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: #fff;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="clock">
+        <div class="hand hour" id="hour"></div>
+        <div class="hand minute" id="minute"></div>
+        <div class="hand second" id="second"></div>
+        <div class="center"></div>
+    </div>
+    <script>
+        const hourHand = document.getElementById('hour');
+        const minuteHand = document.getElementById('minute');
+        const secondHand = document.getElementById('second');
+
+        function updateClock() {
+            const now = new Date();
+
+            const seconds = now.getSeconds();
+            const minutes = now.getMinutes();
+            const hours = now.getHours();
+
+            const secondDeg = seconds * 6; // 360 / 60
+            const minuteDeg = minutes * 6 + seconds * 0.1; // 360 / 60
+            const hourDeg = (hours % 12) * 30 + minutes * 0.5; // 360 / 12
+
+            // secondHand.style.transform = translateX(-50 %)rotate(${ secondDeg }deg);
+            // minuteHand.style.transform = translateX(-50 %) rotate(${ minuteDeg }deg);
+            // hourHand.style.transform = translateX(-50 %) rotate(${ hourDeg }deg);
+            
+            secondHand.style.transform = `translateX(-50%) rotate(${secondDeg}deg)`;
+            minuteHand.style.transform = `translateX(-50%) rotate(${minuteDeg}deg)`;
+            hourHand.style.transform = `translateX(-50%) rotate(${hourDeg}deg)`;
+        }
+        // my name is md. Faysal Ahmad//
+        setInterval(updateClock, 1000);
+        updateClock(); // প্রথম কল
+    </script>
+</body>
+
+</html>
